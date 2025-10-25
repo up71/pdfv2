@@ -1,0 +1,4280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to Excel Converter - Professional Document Conversion</title>
+    <style>
+        :root {
+  /* Primitive Color Tokens */
+  --color-white: rgba(255, 255, 255, 1);
+  --color-black: rgba(0, 0, 0, 1);
+  --color-cream-50: rgba(252, 252, 249, 1);
+  --color-cream-100: rgba(255, 255, 253, 1);
+  --color-gray-200: rgba(245, 245, 245, 1);
+  --color-gray-300: rgba(167, 169, 169, 1);
+  --color-gray-400: rgba(119, 124, 124, 1);
+  --color-slate-500: rgba(98, 108, 113, 1);
+  --color-brown-600: rgba(94, 82, 64, 1);
+  --color-charcoal-700: rgba(31, 33, 33, 1);
+  --color-charcoal-800: rgba(38, 40, 40, 1);
+  --color-slate-900: rgba(19, 52, 59, 1);
+  --color-teal-300: rgba(50, 184, 198, 1);
+  --color-teal-400: rgba(45, 166, 178, 1);
+  --color-teal-500: rgba(33, 128, 141, 1);
+  --color-teal-600: rgba(29, 116, 128, 1);
+  --color-teal-700: rgba(26, 104, 115, 1);
+  --color-teal-800: rgba(41, 150, 161, 1);
+  --color-red-400: rgba(255, 84, 89, 1);
+  --color-red-500: rgba(192, 21, 47, 1);
+  --color-orange-400: rgba(230, 129, 97, 1);
+  --color-orange-500: rgba(168, 75, 47, 1);
+
+  /* RGB versions for opacity control */
+  --color-brown-600-rgb: 94, 82, 64;
+  --color-teal-500-rgb: 33, 128, 141;
+  --color-slate-900-rgb: 19, 52, 59;
+  --color-slate-500-rgb: 98, 108, 113;
+  --color-red-500-rgb: 192, 21, 47;
+  --color-red-400-rgb: 255, 84, 89;
+  --color-orange-500-rgb: 168, 75, 47;
+  --color-orange-400-rgb: 230, 129, 97;
+
+  /* Background color tokens (Light Mode) */
+  --color-bg-1: rgba(59, 130, 246, 0.08); /* Light blue */
+  --color-bg-2: rgba(245, 158, 11, 0.08); /* Light yellow */
+  --color-bg-3: rgba(34, 197, 94, 0.08); /* Light green */
+  --color-bg-4: rgba(239, 68, 68, 0.08); /* Light red */
+  --color-bg-5: rgba(147, 51, 234, 0.08); /* Light purple */
+  --color-bg-6: rgba(249, 115, 22, 0.08); /* Light orange */
+  --color-bg-7: rgba(236, 72, 153, 0.08); /* Light pink */
+  --color-bg-8: rgba(6, 182, 212, 0.08); /* Light cyan */
+
+  /* Semantic Color Tokens (Light Mode) */
+  --color-background: var(--color-cream-50);
+  --color-surface: var(--color-cream-100);
+  --color-text: var(--color-slate-900);
+  --color-text-secondary: var(--color-slate-500);
+  --color-primary: var(--color-teal-500);
+  --color-primary-hover: var(--color-teal-600);
+  --color-primary-active: var(--color-teal-700);
+  --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+  --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+  --color-btn-primary-text: var(--color-cream-50);
+  --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+  --color-error: var(--color-red-500);
+  --color-success: var(--color-teal-500);
+  --color-warning: var(--color-orange-500);
+  --color-info: var(--color-slate-500);
+  --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+  --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+  /* Common style patterns */
+  --focus-ring: 0 0 0 3px var(--color-focus-ring);
+  --focus-outline: 2px solid var(--color-primary);
+  --status-bg-opacity: 0.15;
+  --status-border-opacity: 0.25;
+  --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+  /* RGB versions for opacity control */
+  --color-success-rgb: 33, 128, 141;
+  --color-error-rgb: 192, 21, 47;
+  --color-warning-rgb: 168, 75, 47;
+  --color-info-rgb: 98, 108, 113;
+
+  /* Typography */
+  --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-mono: "Berkeley Mono", ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 14px;
+  --font-size-md: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 18px;
+  --font-size-2xl: 20px;
+  --font-size-3xl: 24px;
+  --font-size-4xl: 30px;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 550;
+  --font-weight-bold: 600;
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --letter-spacing-tight: -0.01em;
+
+  /* Spacing */
+  --space-0: 0;
+  --space-1: 1px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Border Radius */
+  --radius-sm: 6px;
+  --radius-base: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+  /* Animation */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
+/* Dark mode colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* RGB versions for opacity control (Dark Mode) */
+    --color-gray-400-rgb: 119, 124, 124;
+    --color-teal-300-rgb: 50, 184, 198;
+    --color-gray-300-rgb: 167, 169, 169;
+    --color-gray-200-rgb: 245, 245, 245;
+
+    /* Background color tokens (Dark Mode) */
+    --color-bg-1: rgba(29, 78, 216, 0.15); /* Dark blue */
+    --color-bg-2: rgba(180, 83, 9, 0.15); /* Dark yellow */
+    --color-bg-3: rgba(21, 128, 61, 0.15); /* Dark green */
+    --color-bg-4: rgba(185, 28, 28, 0.15); /* Dark red */
+    --color-bg-5: rgba(107, 33, 168, 0.15); /* Dark purple */
+    --color-bg-6: rgba(194, 65, 12, 0.15); /* Dark orange */
+    --color-bg-7: rgba(190, 24, 93, 0.15); /* Dark pink */
+    --color-bg-8: rgba(8, 145, 178, 0.15); /* Dark cyan */
+
+    /* Semantic Color Tokens (Dark Mode) */
+    --color-background: var(--color-charcoal-700);
+    --color-surface: var(--color-charcoal-800);
+    --color-text: var(--color-gray-200);
+    --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+    --color-primary: var(--color-teal-300);
+    --color-primary-hover: var(--color-teal-400);
+    --color-primary-active: var(--color-teal-800);
+    --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+    --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+    --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+    --color-error: var(--color-red-400);
+    --color-success: var(--color-teal-300);
+    --color-warning: var(--color-orange-400);
+    --color-info: var(--color-gray-300);
+    --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+    --color-btn-primary-text: var(--color-slate-900);
+    --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+    --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+    --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+    --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+    /* RGB versions for dark mode */
+    --color-success-rgb: var(--color-teal-300-rgb);
+    --color-error-rgb: var(--color-red-400-rgb);
+    --color-warning-rgb: var(--color-orange-400-rgb);
+    --color-info-rgb: var(--color-gray-300-rgb);
+  }
+}
+
+/* Base styles */
+html {
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+}
+h2 {
+  font-size: var(--font-size-3xl);
+}
+h3 {
+  font-size: var(--font-size-2xl);
+}
+h4 {
+  font-size: var(--font-size-xl);
+}
+h5 {
+  font-size: var(--font-size-lg);
+}
+h6 {
+  font-size: var(--font-size-md);
+}
+
+p {
+  margin: 0 0 var(--space-16) 0;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-base);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-standard);
+  border: none;
+  text-decoration: none;
+  position: relative;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-btn-primary-text);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+  background: var(--color-primary-active);
+}
+
+.btn--secondary {
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.btn--secondary:hover {
+  background: var(--color-secondary-hover);
+}
+
+.btn--secondary:active {
+  background: var(--color-secondary-active);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--outline:hover {
+  background: var(--color-secondary);
+}
+
+.btn--sm {
+  padding: var(--space-4) var(--space-12);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+}
+
+.btn--lg {
+  padding: var(--space-10) var(--space-20);
+  font-size: var(--font-size-lg);
+  border-radius: var(--radius-md);
+}
+
+.btn--full-width {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Form elements */
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--space-8) var(--space-12);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-base);
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+select.form-control {
+  padding: var(--space-8) var(--space-12);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: var(--select-caret-light);
+  background-repeat: no-repeat;
+  background-position: right var(--space-12) center;
+  background-size: 16px;
+  padding-right: var(--space-32);
+}
+
+@media (prefers-color-scheme: dark) {
+  select.form-control {
+    background-image: var(--select-caret-dark);
+  }
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+  outline: var(--focus-outline);
+}
+
+.form-label {
+  display: block;
+  margin-bottom: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.form-group {
+  margin-bottom: var(--space-16);
+}
+
+/* Card component */
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-standard);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card__body {
+  padding: var(--space-16);
+}
+
+.card__header,
+.card__footer {
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--color-card-border-inner);
+}
+
+/* Status indicators */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+}
+
+.status--success {
+  background-color: rgba(
+    var(--color-success-rgb, 33, 128, 141),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-success);
+  border: 1px solid
+    rgba(var(--color-success-rgb, 33, 128, 141), var(--status-border-opacity));
+}
+
+.status--error {
+  background-color: rgba(
+    var(--color-error-rgb, 192, 21, 47),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-error);
+  border: 1px solid
+    rgba(var(--color-error-rgb, 192, 21, 47), var(--status-border-opacity));
+}
+
+.status--warning {
+  background-color: rgba(
+    var(--color-warning-rgb, 168, 75, 47),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-warning);
+  border: 1px solid
+    rgba(var(--color-warning-rgb, 168, 75, 47), var(--status-border-opacity));
+}
+
+.status--info {
+  background-color: rgba(
+    var(--color-info-rgb, 98, 108, 113),
+    var(--status-bg-opacity)
+  );
+  color: var(--color-info);
+  border: 1px solid
+    rgba(var(--color-info-rgb, 98, 108, 113), var(--status-border-opacity));
+}
+
+/* Container layout */
+.container {
+  width: 100%;
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: var(--space-16);
+  padding-left: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: var(--container-sm);
+  }
+}
+@media (min-width: 768px) {
+  .container {
+    max-width: var(--container-md);
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    max-width: var(--container-lg);
+  }
+}
+@media (min-width: 1280px) {
+  .container {
+    max-width: var(--container-xl);
+  }
+}
+
+/* Utility classes */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-4 {
+  gap: var(--space-4);
+}
+.gap-8 {
+  gap: var(--space-8);
+}
+.gap-16 {
+  gap: var(--space-16);
+}
+
+.m-0 {
+  margin: 0;
+}
+.mt-8 {
+  margin-top: var(--space-8);
+}
+.mb-8 {
+  margin-bottom: var(--space-8);
+}
+.mx-8 {
+  margin-left: var(--space-8);
+  margin-right: var(--space-8);
+}
+.my-8 {
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+
+.p-0 {
+  padding: 0;
+}
+.py-8 {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+}
+.px-8 {
+  padding-left: var(--space-8);
+  padding-right: var(--space-8);
+}
+.py-16 {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+.px-16 {
+  padding-left: var(--space-16);
+  padding-right: var(--space-16);
+}
+
+.block {
+  display: block;
+}
+.hidden {
+  display: none;
+}
+
+/* Accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+@font-face {
+  font-family: 'FKGroteskNeue';
+  src: url('https://r2cdn.perplexity.ai/fonts/FKGroteskNeue.woff2')
+    format('woff2');
+}
+
+/* END PERPLEXITY DESIGN SYSTEM */
+
+        /* Custom styles for PDF converter */
+        .navbar {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--space-16) 0;
+        }
+
+        .navbar-brand {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: var(--space-24);
+        }
+
+        .nav-links a {
+            color: var(--color-text-secondary);
+            font-weight: var(--font-weight-medium);
+            transition: color var(--duration-fast) var(--ease-standard);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .hero {
+            text-align: center;
+            padding: var(--space-32) 0;
+        }
+
+        .hero h1 {
+            margin-bottom: var(--space-16);
+        }
+
+        .hero p {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto var(--space-32) auto;
+        }
+
+        .upload-section {
+            margin-bottom: var(--space-32);
+        }
+
+        .upload-zone {
+            border: 2px dashed var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            text-align: center;
+            transition: all var(--duration-normal) var(--ease-standard);
+            cursor: pointer;
+            background: var(--color-bg-1);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--color-primary);
+            background: var(--color-bg-2);
+        }
+
+        .upload-zone.drag-over {
+            border-color: var(--color-primary);
+            background: var(--color-primary);
+            color: var(--color-white);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto var(--space-16) auto;
+            opacity: 0.7;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-list {
+            margin-top: var(--space-24);
+        }
+
+        .file-item {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            margin-bottom: var(--space-12);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+
+        .file-icon {
+            width: 24px;
+            height: 24px;
+            opacity: 0.7;
+        }
+
+        .file-details h4 {
+            font-size: var(--font-size-md);
+            margin-bottom: var(--space-4);
+        }
+
+        .file-details p {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+
+        .file-actions {
+            display: flex;
+            gap: var(--space-8);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin: var(--space-8) 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--color-primary);
+            border-radius: var(--radius-full);
+            transition: width var(--duration-normal) var(--ease-standard);
+            width: 0%;
+        }
+
+        .processing-status {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .preview-section {
+            margin-top: var(--space-32);
+        }
+
+        .preview-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: var(--space-24);
+        }
+
+        .preview-tab {
+            padding: var(--space-12) var(--space-16);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            color: var(--color-text-secondary);
+            transition: all var(--duration-fast) var(--ease-standard);
+        }
+
+        .preview-tab.active {
+            color: var(--color-primary);
+            border-bottom-color: var(--color-primary);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: var(--font-size-sm);
+        }
+
+        .data-table th {
+            background: var(--color-bg-3);
+            padding: var(--space-12);
+            text-align: left;
+            font-weight: var(--font-weight-semibold);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .data-table td {
+            padding: var(--space-12);
+            border-bottom: 1px solid var(--color-card-border);
+        }
+
+        .data-table tr:hover {
+            background: var(--color-bg-1);
+        }
+
+        .download-section {
+            margin-top: var(--space-32);
+        }
+
+        .download-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+            margin-bottom: var(--space-24);
+        }
+
+        .download-card {
+            text-align: center;
+            padding: var(--space-20);
+        }
+
+        .download-icon {
+            width: 32px;
+            height: 32px;
+            margin: 0 auto var(--space-12) auto;
+            opacity: 0.8;
+        }
+
+        .format-select {
+            margin: var(--space-16) 0;
+        }
+
+        .settings-panel {
+            background: var(--color-bg-1);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            margin-bottom: var(--space-24);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-16);
+        }
+
+        .history-section {
+            margin-top: var(--space-32);
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-12);
+            border-bottom: 1px solid var(--color-card-border);
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .help-section {
+            background: var(--color-bg-2);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-top: var(--space-32);
+        }
+
+        .faq-item {
+            margin-bottom: var(--space-20);
+        }
+
+        .faq-question {
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--space-8);
+            cursor: pointer;
+            padding: var(--space-12);
+            background: var(--color-surface);
+            border-radius: var(--radius-base);
+            border: 1px solid var(--color-border);
+        }
+
+        .faq-answer {
+            padding: var(--space-12);
+            display: none;
+        }
+
+        .faq-answer.open {
+            display: block;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+            margin: var(--space-24) 0;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: var(--space-16);
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            margin: 0 auto var(--space-8) auto;
+            opacity: 0.7;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-20);
+            margin: var(--space-24) 0;
+        }
+
+        .pricing-card {
+            position: relative;
+            text-align: center;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--color-primary);
+            transform: scale(1.05);
+        }
+
+        .pricing-header {
+            padding: var(--space-20) var(--space-16);
+            border-bottom: 1px solid var(--color-card-border-inner);
+        }
+
+        .pricing-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--space-8);
+        }
+
+        .pricing-price {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+        }
+
+        .pricing-features {
+            padding: var(--space-20) var(--space-16);
+        }
+
+        .pricing-features li {
+            padding: var(--space-4) 0;
+            color: var(--color-text-secondary);
+        }
+
+        .footer {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-24) 0;
+            margin-top: var(--space-32);
+            text-align: center;
+            color: var(--color-text-secondary);
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--color-border);
+            border-top: 2px solid var(--color-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: var(--space-8);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .notification {
+            position: fixed;
+            top: var(--space-20);
+            right: var(--space-20);
+            padding: var(--space-16) var(--space-20);
+            border-radius: var(--radius-base);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform var(--duration-normal) var(--ease-standard);
+            min-width: 300px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.success {
+            background: var(--color-success);
+            color: var(--color-white);
+        }
+
+        .notification.success::before {
+            content: '✓';
+            font-weight: bold;
+            font-size: var(--font-size-lg);
+        }
+
+        .notification.error {
+            background: var(--color-error);
+            color: var(--color-white);
+        }
+
+        .notification.error::before {
+            content: '✕';
+            font-weight: bold;
+            font-size: var(--font-size-lg);
+        }
+
+        /* Authentication & Account Styles */
+        .auth-buttons {
+            display: flex;
+            gap: var(--space-8);
+        }
+
+        .user-menu {
+            position: relative;
+        }
+
+        .user-avatar {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            cursor: pointer;
+            padding: var(--space-8) var(--space-12);
+            border-radius: var(--radius-base);
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .user-dropdown {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: var(--space-4);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            box-shadow: var(--shadow-lg);
+            min-width: 160px;
+            z-index: 1000;
+        }
+
+        .user-dropdown a {
+            display: block;
+            padding: var(--space-8) var(--space-12);
+            color: var(--color-text);
+            transition: background var(--duration-fast);
+        }
+
+        .user-dropdown a:hover {
+            background: var(--color-bg-1);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            right: var(--space-16);
+            top: var(--space-16);
+            background: none;
+            border: none;
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+            color: var(--color-text-secondary);
+        }
+
+        .plan-selection {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-8);
+            margin: var(--space-16) 0;
+        }
+
+        .plan-option {
+            padding: var(--space-12);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all var(--duration-fast);
+        }
+
+        .plan-option.selected {
+            border-color: var(--color-primary);
+            background: var(--color-bg-1);
+        }
+
+        .plan-option h4 {
+            margin: 0 0 var(--space-4) 0;
+            color: var(--color-primary);
+        }
+
+        .plan-option p {
+            margin: 0;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .dashboard {
+            display: none;
+            padding: var(--space-24) 0;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            margin-bottom: var(--space-24);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-16);
+            margin-bottom: var(--space-24);
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            margin-bottom: var(--space-4);
+        }
+
+        .usage-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-secondary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin: var(--space-8) 0;
+        }
+
+        .usage-fill {
+            height: 100%;
+            background: var(--color-primary);
+            border-radius: var(--radius-full);
+            transition: width var(--duration-normal);
+        }
+
+        .plan-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: var(--space-4) var(--space-8);
+            background: var(--color-primary);
+            color: var(--color-btn-primary-text);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .plan-badge.free {
+            background: var(--color-secondary);
+            color: var(--color-text);
+        }
+
+        .plan-badge.enterprise {
+            background: var(--color-warning);
+            color: var(--color-white);
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--color-background);
+            z-index: 1000;
+        }
+
+        .admin-navbar {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            padding: var(--space-16);
+        }
+
+        .admin-nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-brand {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+        }
+
+        .admin-layout {
+            display: flex;
+            height: calc(100vh - 80px);
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: var(--color-surface);
+            border-right: 1px solid var(--color-border);
+            padding: var(--space-16);
+        }
+
+        .admin-menu {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .admin-menu-item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-12);
+            padding: var(--space-12) var(--space-16);
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            border-radius: var(--radius-base);
+            transition: all var(--duration-fast);
+        }
+
+        .admin-menu-item:hover,
+        .admin-menu-item.active {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .admin-content {
+            flex: 1;
+            padding: var(--space-24);
+            overflow-y: auto;
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-24);
+        }
+
+        .admin-header h1 {
+            margin: 0;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: var(--space-8);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+            margin-bottom: var(--space-32);
+        }
+
+        .stat-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            display: flex;
+            align-items: center;
+            gap: var(--space-16);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-info h3 {
+            margin: 0;
+            font-size: var(--font-size-2xl);
+            color: var(--color-primary);
+        }
+
+        .stat-info p {
+            margin: 0;
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .filters-bar {
+            display: flex;
+            gap: var(--space-16);
+            margin-bottom: var(--space-20);
+        }
+
+        .filter-group {
+            flex: 1;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+        }
+
+        .admin-table th {
+            background: var(--color-bg-1);
+            padding: var(--space-12);
+            text-align: left;
+            font-weight: var(--font-weight-semibold);
+            border-bottom: 1px solid var(--color-border);
+            cursor: pointer;
+        }
+
+        .admin-table th:hover {
+            background: var(--color-bg-2);
+        }
+
+        .admin-table td {
+            padding: var(--space-12);
+            border-bottom: 1px solid var(--color-card-border);
+        }
+
+        .admin-table tr:hover {
+            background: var(--color-bg-1);
+        }
+
+        .sort-icon {
+            opacity: 0.5;
+            margin-left: var(--space-4);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--space-16);
+            margin-top: var(--space-20);
+        }
+
+        .dashboard-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--space-24);
+        }
+
+        .chart-container {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+        }
+
+        .chart-container h3 {
+            margin: 0 0 var(--space-16) 0;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-24);
+        }
+
+        .analytics-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+        }
+
+        .analytics-card h3 {
+            margin: 0 0 var(--space-16) 0;
+        }
+
+        .usage-stats {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-12);
+        }
+
+        .usage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-8) 0;
+            border-bottom: 1px solid var(--color-card-border);
+        }
+
+        .usage-item:last-child {
+            border-bottom: none;
+        }
+
+        .usage-label {
+            color: var(--color-text-secondary);
+        }
+
+        .usage-value {
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-primary);
+        }
+
+        .revenue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+        }
+
+        .revenue-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-20);
+            text-align: center;
+        }
+
+        .revenue-card h3 {
+            margin: 0 0 var(--space-12) 0;
+            color: var(--color-text-secondary);
+        }
+
+        .revenue-amount {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary);
+            margin-bottom: var(--space-8);
+        }
+
+        .revenue-change {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .revenue-change.positive {
+            color: var(--color-success);
+        }
+
+        .revenue-change.negative {
+            color: var(--color-error);
+        }
+
+        .settings-form {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            max-width: 500px;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: var(--space-4);
+        }
+
+        .user-actions .btn {
+            padding: var(--space-4) var(--space-8);
+            font-size: var(--font-size-xs);
+        }
+
+        .user-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-20);
+        }
+
+        .user-detail-section {
+            background: var(--color-bg-1);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+        }
+
+        .user-detail-section h3 {
+            margin: 0 0 var(--space-12) 0;
+            color: var(--color-primary);
+            font-size: var(--font-size-lg);
+        }
+
+        .user-detail-section p {
+            margin: 0 0 var(--space-8) 0;
+            font-size: var(--font-size-sm);
+        }
+
+        .user-detail-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .table-container {
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+        }
+
+        .revenue-details {
+            margin-top: var(--space-24);
+        }
+
+        .payment-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-12);
+        }
+
+        .payment-item {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            align-items: center;
+            gap: var(--space-16);
+            padding: var(--space-12);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-base);
+            background: var(--color-bg-1);
+        }
+
+        .payment-item p {
+            margin: 0;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .payment-amount {
+            font-weight: var(--font-weight-bold);
+            color: var(--color-success);
+        }
+
+        .payment-date {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .admin-quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-16);
+            margin-top: var(--space-24);
+        }
+
+        .quick-action-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-16);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--duration-fast);
+        }
+
+        .quick-action-card:hover {
+            background: var(--color-bg-1);
+            transform: translateY(-2px);
+        }
+
+        .quick-action-icon {
+            width: 32px;
+            height: 32px;
+            margin: 0 auto var(--space-8) auto;
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            .payment-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .user-detail-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-layout {
+                flex-direction: column;
+            }
+            
+            .admin-sidebar {
+                width: 100%;
+                height: auto;
+            }
+            
+            .admin-menu {
+                flex-direction: row;
+                overflow-x: auto;
+            }
+            
+            .filters-bar {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-charts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .converter-protected {
+            display: none;
+        }
+
+        .converter-protected.active {
+            display: block;
+        }
+
+        .upgrade-prompt {
+            background: var(--color-bg-2);
+            border: 1px solid var(--color-warning);
+            border-radius: var(--radius-base);
+            padding: var(--space-16);
+            margin: var(--space-16) 0;
+            text-align: center;
+        }
+
+        .limit-warning {
+            background: var(--color-bg-4);
+            border: 1px solid var(--color-error);
+            border-radius: var(--radius-base);
+            padding: var(--space-12);
+            margin: var(--space-8) 0;
+            color: var(--color-error);
+            font-weight: var(--font-weight-medium);
+        }
+
+        @media (max-width: 768px) {
+            .navbar .flex {
+                flex-direction: column;
+                gap: var(--space-16);
+            }
+
+            .nav-links {
+                gap: var(--space-16);
+            }
+
+            .hero {
+                padding: var(--space-24) 0;
+            }
+
+            .upload-zone {
+                padding: var(--space-20);
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .download-options {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                gap: var(--space-4);
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel" style="display: none;">
+        <!-- Admin Navigation -->
+        <nav class="admin-navbar">
+            <div class="admin-nav-content">
+                <div class="admin-brand">PDF to Excel - Admin</div>
+                <div class="admin-user">
+                    <span id="adminUserName">Admin</span>
+                    <button class="btn btn--sm btn--outline" onclick="adminLogout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Admin Sidebar -->
+        <div class="admin-layout">
+            <aside class="admin-sidebar">
+                <nav class="admin-menu">
+                    <a href="#" onclick="showAdminSection('overview')" class="admin-menu-item active" data-section="overview">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M3,13H11V3H3M3,21H11V15H3M13,21H21V11H13M13,3V9H21V3"/></svg>
+                        Overview
+                    </a>
+                    <a href="#" onclick="showAdminSection('users')" class="admin-menu-item" data-section="users">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M16,4C18.11,4 20,5.89 20,8A4,4 0 0,1 16,12C13.89,12 12,10.11 12,8A4,4 0 0,1 16,4M16,14C20.42,14 24,15.79 24,18V20H8V18C8,15.79 11.58,14 16,14Z"/></svg>
+                        Users
+                    </a>
+                    <a href="#" onclick="showAdminSection('analytics')" class="admin-menu-item" data-section="analytics">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M22,21H2V3H4V19H6V17H10V19H12V16H16V19H18V17H22V21Z"/></svg>
+                        Analytics
+                    </a>
+                    <a href="#" onclick="showAdminSection('revenue')" class="admin-menu-item" data-section="revenue">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.47,5.69 10.5,5.18V3H13.5V5.18C15.53,5.69 17,7.21 17,9H15C15,7.92 13.63,7 12,7C10.37,7 9,7.92 9,9C9,10.1 10.04,10.5 12.24,11.03C14.36,11.56 17,12.22 17,15C17,16.79 15.53,18.31 13.5,18.82V21H10.5V18.82C8.47,18.31 7,16.79 7,15Z"/></svg>
+                        Revenue
+                    </a>
+                    <a href="#" onclick="showAdminSection('settings')" class="admin-menu-item" data-section="settings">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.97 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.68 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.04 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"/></svg>
+                        Settings
+                    </a>
+                </nav>
+            </aside>
+
+            <!-- Admin Content -->
+            <main class="admin-content">
+                <!-- Overview Section -->
+                <div class="admin-section active" id="adminOverview">
+                    <div class="admin-header">
+                        <h1>Dashboard Overview</h1>
+                        <p>Welcome to PDF to Excel Admin Panel</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M16,4C18.11,4 20,5.89 20,8A4,4 0 0,1 16,12C13.89,12 12,10.11 12,8A4,4 0 0,1 16,4M16,14C20.42,14 24,15.79 24,18V20H8V18C8,15.79 11.58,14 16,14Z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalUsers">152</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="activeToday">47</h3>
+                                <p>Active Today</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M22,21H2V3H4V19H6V17H10V19H12V16H16V19H18V17H22V21Z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="conversionsToday">234</h3>
+                                <p>Conversions Today</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.47,5.69 10.5,5.18V3H13.5V5.18C15.53,5.69 17,7.21 17,9H15C15,7.92 13.63,7 12,7C10.37,7 9,7.92 9,9C9,10.1 10.04,10.5 12.24,11.03C14.36,11.56 17,12.22 17,15C17,16.79 15.53,18.31 13.5,18.82V21H10.5V18.82C8.47,18.31 7,16.79 7,15Z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalRevenue">$4,567.89</h3>
+                                <p>Total Revenue</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-container">
+                            <h3>Plan Distribution</h3>
+                            <canvas id="planChart" width="300" height="200"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Daily Conversions (Last 7 Days)</h3>
+                            <canvas id="conversionChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="admin-quick-actions">
+                        <div class="quick-action-card" onclick="showAdminSection('users')">
+                            <div class="quick-action-icon">
+                                <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M16,4C18.11,4 20,5.89 20,8A4,4 0 0,1 16,12C13.89,12 12,10.11 12,8A4,4 0 0,1 16,4M16,14C20.42,14 24,15.79 24,18V20H8V18C8,15.79 11.58,14 16,14Z"/></svg>
+                            </div>
+                            <h4>Manage Users</h4>
+                            <p>View and manage user accounts</p>
+                        </div>
+                        <div class="quick-action-card" onclick="showAdminSection('analytics')">
+                            <div class="quick-action-icon">
+                                <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M22,21H2V3H4V19H6V17H10V19H12V16H16V19H18V17H22V21Z"/></svg>
+                            </div>
+                            <h4>View Analytics</h4>
+                            <p>Detailed usage analytics</p>
+                        </div>
+                        <div class="quick-action-card" onclick="showAdminSection('revenue')">
+                            <div class="quick-action-icon">
+                                <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.47,5.69 10.5,5.18V3H13.5V5.18C15.53,5.69 17,7.21 17,9H15C15,7.92 13.63,7 12,7C10.37,7 9,7.92 9,9C9,10.1 10.04,10.5 12.24,11.03C14.36,11.56 17,12.22 17,15C17,16.79 15.53,18.31 13.5,18.82V21H10.5V18.82C8.47,18.31 7,16.79 7,15Z"/></svg>
+                            </div>
+                            <h4>Revenue Report</h4>
+                            <p>Financial overview</p>
+                        </div>
+                        <div class="quick-action-card" onclick="exportUsers()">
+                            <div class="quick-action-icon">
+                                <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/></svg>
+                            </div>
+                            <h4>Export Data</h4>
+                            <p>Download reports</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Section -->
+                <div class="admin-section" id="adminUsers">
+                    <div class="admin-header">
+                        <h1>User Management</h1>
+                        <div class="admin-actions">
+                            <button class="btn btn--outline btn--sm" onclick="exportUsers()">Export CSV</button>
+                            <button class="btn btn--primary btn--sm" onclick="refreshUsers()">Refresh</button>
+                        </div>
+                    </div>
+
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <input type="text" class="form-control" placeholder="Search users..." id="userSearch" oninput="filterUsers()">
+                        </div>
+                        <div class="filter-group">
+                            <select class="form-control" id="planFilter" onchange="filterUsers()">
+                                <option value="all">All Plans</option>
+                                <option value="free">Free</option>
+                                <option value="pro">Pro</option>
+                                <option value="enterprise">Enterprise</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <select class="form-control" id="statusFilter" onchange="filterUsers()">
+                                <option value="all">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="admin-table" id="usersTable">
+                            <thead>
+                                <tr>
+                                    <th onclick="sortUsers('name')">Name <span class="sort-icon">↕</span></th>
+                                    <th onclick="sortUsers('email')">Email <span class="sort-icon">↕</span></th>
+                                    <th onclick="sortUsers('plan')">Plan <span class="sort-icon">↕</span></th>
+                                    <th onclick="sortUsers('join_date')">Join Date <span class="sort-icon">↕</span></th>
+                                    <th onclick="sortUsers('last_login')">Last Login <span class="sort-icon">↕</span></th>
+                                    <th onclick="sortUsers('total_conversions')">Total Conversions <span class="sort-icon">↕</span></th>
+                                    <th onclick="sortUsers('conversions_today')">Today <span class="sort-icon">↕</span></th>
+                                    <th onclick="sortUsers('status')">Status <span class="sort-icon">↕</span></th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="pagination" id="usersPagination">
+                        <button class="btn btn--outline btn--sm" onclick="changePage(-1)">Previous</button>
+                        <span id="pageInfo">Page 1 of 1</span>
+                        <button class="btn btn--outline btn--sm" onclick="changePage(1)">Next</button>
+                    </div>
+                </div>
+
+                <!-- Analytics Section -->
+                <div class="admin-section" id="adminAnalytics">
+                    <div class="admin-header">
+                        <h1>Usage Analytics</h1>
+                        <div class="admin-actions">
+                            <button class="btn btn--outline btn--sm" onclick="exportAnalytics()">Export Report</button>
+                        </div>
+                    </div>
+
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>Conversions by Plan</h3>
+                            <canvas id="conversionsByPlanChart" width="300" height="200"></canvas>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Usage Patterns</h3>
+                            <div class="usage-stats">
+                                <div class="usage-item">
+                                    <span class="usage-label">Peak Usage Time:</span>
+                                    <span class="usage-value">2-4 PM</span>
+                                </div>
+                                <div class="usage-item">
+                                    <span class="usage-label">Avg Conversions/User:</span>
+                                    <span class="usage-value">12.3</span>
+                                </div>
+                                <div class="usage-item">
+                                    <span class="usage-label">Success Rate:</span>
+                                    <span class="usage-value">98.5%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Revenue Section -->
+                <div class="admin-section" id="adminRevenue">
+                    <div class="admin-header">
+                        <h1>Revenue Analytics</h1>
+                    </div>
+                    
+                    <div class="revenue-grid">
+                        <div class="revenue-card">
+                            <h3>This Month</h3>
+                            <div class="revenue-amount">$1,234.50</div>
+                            <div class="revenue-change positive">+15.3%</div>
+                        </div>
+                        <div class="revenue-card">
+                            <h3>All Time</h3>
+                            <div class="revenue-amount">$4,567.89</div>
+                        </div>
+                        <div class="revenue-card">
+                            <h3>Pro Subscriptions</h3>
+                            <div class="revenue-amount">$379.62</div>
+                        </div>
+                        <div class="revenue-card">
+                            <h3>Enterprise</h3>
+                            <div class="revenue-amount">$4,188.27</div>
+                        </div>
+                    </div>
+                    
+                    <div class="revenue-details">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Payment History</h3>
+                                <div class="payment-list">
+                                    <div class="payment-item">
+                                        <div>
+                                            <strong>Pro Plan - Monthly</strong>
+                                            <p>sarah.j@business.com</p>
+                                        </div>
+                                        <div class="payment-amount">$9.99</div>
+                                        <div class="payment-date">Oct 24, 2024</div>
+                                    </div>
+                                    <div class="payment-item">
+                                        <div>
+                                            <strong>Enterprise Plan - Annual</strong>
+                                            <p>mchen@email.com</p>
+                                        </div>
+                                        <div class="payment-amount">$2,400.00</div>
+                                        <div class="payment-date">Oct 20, 2024</div>
+                                    </div>
+                                    <div class="payment-item">
+                                        <div>
+                                            <strong>Pro Plan - Monthly</strong>
+                                            <p>emily.r@startup.com</p>
+                                        </div>
+                                        <div class="payment-amount">$9.99</div>
+                                        <div class="payment-date">Oct 22, 2024</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div class="admin-section" id="adminSettings">
+                    <div class="admin-header">
+                        <h1>System Settings</h1>
+                    </div>
+                    
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label class="form-label">Free Plan Daily Limit</label>
+                            <input type="number" class="form-control" value="3">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pro Plan Daily Limit</label>
+                            <input type="number" class="form-control" value="100">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Max File Size (Free)</label>
+                            <input type="number" class="form-control" value="10"> MB
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Max File Size (Pro)</label>
+                            <input type="number" class="form-control" value="50"> MB
+                        </div>
+                        <button class="btn btn--primary">Save Settings</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('adminLoginModal')">&times;</button>
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="adminLoginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="adminLoginPassword" required>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Login as Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div class="modal" id="userDetailModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <button class="modal-close" onclick="closeModal('userDetailModal')">&times;</button>
+            <h2>User Details</h2>
+            <div id="userDetailContent"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="flex justify-between items-center">
+                <div class="navbar-brand">PDF to Excel Pro</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#help">Help</a></li>
+                </ul>
+                <div class="auth-buttons" id="authButtons">
+                    <button class="btn btn--outline btn--sm" onclick="showLogin()">Login</button>
+                    <button class="btn btn--primary btn--sm" onclick="showSignup()">Sign Up</button>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-avatar" onclick="toggleUserDropdown()">
+                        <span id="userName"></span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7 10l5 5 5-5z"/>
+                        </svg>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown" style="display: none;">
+                        <a href="#" onclick="showDashboard()">Dashboard</a>
+                        <a href="#" onclick="showAccountSettings()">Account Settings</a>
+                        <a href="#" onclick="showConverter()">Converter</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                        <a href="#" onclick="showAdminLogin()" id="adminPanelLink" style="display: none; color: var(--color-primary); font-weight: var(--font-weight-bold);">Admin Panel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Convert PDF to Excel with Professional Accuracy</h1>
+            <p>Extract tables from PDF documents and convert them to Excel files with high precision. Supports batch processing, OCR, and multiple output formats.</p>
+            <div class="hero-actions" id="heroActions">
+                <button class="btn btn--primary btn--lg" onclick="getStarted()">Get Started Free</button>
+            </div>
+            <div class="logged-in-actions" id="loggedInActions" style="display: none;">
+                <button class="btn btn--primary btn--lg" onclick="showConverter()">Start Converting</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard container" id="dashboard">
+        <div class="dashboard-header">
+            <h2>Account Dashboard</h2>
+            <div class="flex justify-between items-center">
+                <div>
+                    <p>Welcome back, <span id="dashboardUserName"></span>!</p>
+                    <span class="plan-badge" id="planBadge">Free Plan</span>
+                </div>
+                <button class="btn btn--primary" onclick="showConverter()">Start Converting</button>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="card stat-card">
+                <div class="card__body">
+                    <div class="stat-number" id="conversionsUsed">0</div>
+                    <h4>Conversions Today</h4>
+                    <div class="usage-bar">
+                        <div class="usage-fill" id="conversionUsageBar" style="width: 0%;"></div>
+                    </div>
+                    <p><span id="conversionsRemaining">3</span> remaining</p>
+                </div>
+            </div>
+            
+            <div class="card stat-card">
+                <div class="card__body">
+                    <div class="stat-number" id="filesConverted">0</div>
+                    <h4>Total Files</h4>
+                    <p>Files converted this month</p>
+                </div>
+            </div>
+            
+            <div class="card stat-card">
+                <div class="card__body">
+                    <div class="stat-number" id="currentPlan">Free</div>
+                    <h4>Current Plan</h4>
+                    <button class="btn btn--outline btn--sm" onclick="showPricingModal()">Upgrade</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card__body">
+                <h3 style="margin-bottom: var(--space-16);">Recent Conversions</h3>
+                <div id="dashboardHistory">
+                    <p class="color-text-secondary">No recent conversions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Application -->
+    <main class="container converter-protected" id="converter">
+        <!-- Usage Status -->
+        <section class="usage-status" id="usageStatus">
+            <div class="card">
+                <div class="card__body">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <p><strong>Daily Conversions:</strong> <span id="converterUsageText">0/3 used</span></p>
+                            <div class="usage-bar" style="width: 200px;">
+                                <div class="usage-fill" id="converterUsageBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="plan-badge" id="converterPlanBadge">Free Plan</span>
+                            <button class="btn btn--outline btn--sm" onclick="showPricingModal()" style="margin-left: var(--space-8);">Upgrade</button>
+                        </div>
+                    </div>
+                    <div id="limitWarning" class="limit-warning" style="display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Panel -->
+        <section class="settings-panel">
+            <h3 style="margin-bottom: var(--space-16);">Conversion Settings</h3>
+            <div class="settings-grid">
+                <div class="form-group">
+                    <label class="form-label">Output Format</label>
+                    <select class="form-control" id="outputFormat">
+                        <option value="xlsx">Excel (.xlsx)</option>
+                        <option value="csv">CSV (.csv)</option>
+                        <option value="xls">Excel 97-2003 (.xls)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Table Detection</label>
+                    <select class="form-control" id="tableDetection">
+                        <option value="auto">Automatic</option>
+                        <option value="manual">Manual Selection</option>
+                        <option value="ocr">OCR Enhanced</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Data Precision</label>
+                    <select class="form-control" id="dataPrecision">
+                        <option value="high">High Accuracy</option>
+                        <option value="balanced">Balanced</option>
+                        <option value="fast">Fast Processing</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-zone" id="uploadZone">
+                <div class="upload-icon">
+                    <svg fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                    </svg>
+                </div>
+                <h3>Drop PDF files here or click to select</h3>
+                <p>Support for multiple files • PDF only • Max 50MB per file</p>
+                <button class="btn btn--primary" id="selectFiles">Choose Files</button>
+                <input type="file" class="file-input" id="fileInput" accept=".pdf" multiple>
+            </div>
+
+            <div class="file-list" id="fileList"></div>
+        </section>
+
+        <!-- Preview Section -->
+        <section class="preview-section" id="previewSection" style="display: none;">
+            <h2>Preview Extracted Tables</h2>
+            <div class="preview-tabs" id="previewTabs"></div>
+            <div class="table-container" id="tableContainer"></div>
+        </section>
+
+        <!-- Download Section -->
+        <section class="download-section" id="downloadSection" style="display: none;">
+            <h2>Download Converted Files</h2>
+            <div class="download-options" id="downloadOptions"></div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section">
+            <div class="card">
+                <div class="card__body">
+                    <h3 style="margin-bottom: var(--space-16);">Recent Conversions</h3>
+                    <div id="historyList">
+                        <p class="color-text-secondary">No recent conversions</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Features Section -->
+    <section id="features" style="padding: var(--space-32) 0; background: var(--color-bg-3);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: var(--space-24);">Powerful Features</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z" />
+                        </svg>
+                    </div>
+                    <h4>High-Accuracy OCR</h4>
+                    <p>Advanced OCR technology for scanned PDFs</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M19,19H5V5H19V19Z" />
+                        </svg>
+                    </div>
+                    <h4>Batch Processing</h4>
+                    <p>Convert multiple PDF files simultaneously</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11.5C14.8,12.4 14.4,13.2 13.7,13.7L15.5,17H13.5L12.3,14.7H11.2V17H9.2V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.5,8.9 10.5,9.7V11.2H13.5V9.7C13.5,8.9 12.8,8.2 12,8.2Z" />
+                        </svg>
+                    </div>
+                    <h4>Secure Processing</h4>
+                    <p>Your files are processed securely and deleted after conversion</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M5,2H19A1,1 0 0,1 20,3V6H18V4H6V20H18V18H20V21A1,1 0 0,1 19,22H5A1,1 0 0,1 4,21V3A1,1 0 0,1 5,2M18,9.5V8H6V10H16V12H6V14H16V16H6V18H16V16.5L22,12.5L18,9.5Z" />
+                        </svg>
+                    </div>
+                    <h4>Multiple Formats</h4>
+                    <p>Export to XLSX, CSV, or XLS formats</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8Z" />
+                        </svg>
+                    </div>
+                    <h4>Preview Tables</h4>
+                    <p>Preview extracted data before downloading</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M13,9H18.5L13,3.5V9M6,2H14L20,8V20A2,2 0 0,1 18,22H6C4.89,22 4,21.1 4,20V4C4,2.89 4.89,2 6,2M11,4H6V20H11L18,13V20H6V4" />
+                        </svg>
+                    </div>
+                    <h4>Fast Conversion</h4>
+                    <p>Quick processing with optimized algorithms</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,2C13.1,2 14,2.9 14,4C14,5.1 13.1,6 12,6C10.9,6 10,5.1 10,4C10,2.9 10.9,2 12,2M21,9V7L15,1H5C3.89,1 3,1.89 3,3V21A2,2 0 0,0 5,23H19A2,2 0 0,0 21,21V9M19,19H5V3H13V9H19V19Z" />
+                        </svg>
+                    </div>
+                    <h4>No Registration</h4>
+                    <p>Start converting immediately without sign-up</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M17,13H13V17H11V13H7V11H11V7H13V11H17M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+                        </svg>
+                    </div>
+                    <h4>API Access</h4>
+                    <p>Integrate with your applications via REST API</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" style="padding: var(--space-32) 0;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: var(--space-24);">Choose Your Plan</h2>
+            <div class="pricing-cards">
+                <div class="card pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Free</h3>
+                        <div class="pricing-price">$0</div>
+                        <p>Perfect for trying out</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li>✓ 3 conversions per day</li>
+                            <li>✓ Max 10MB file size</li>
+                            <li>✓ Basic conversion</li>
+                            <li>✓ Standard support</li>
+                        </ul>
+                    </div>
+                    <div class="card__body">
+                        <button class="btn btn--outline btn--full-width" onclick="selectPlan('free')">Get Started</button>
+                    </div>
+                </div>
+
+                <div class="card pricing-card featured">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Pro</h3>
+                        <div class="pricing-price">$9.99<span style="font-size: var(--font-size-sm);">/month</span></div>
+                        <p>For professionals</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li>✓ 100 conversions per day</li>
+                            <li>✓ Max 50MB file size</li>
+                            <li>✓ Batch processing</li>
+                            <li>✓ OCR support</li>
+                            <li>✓ Priority support</li>
+                            <li>✓ API access</li>
+                        </ul>
+                    </div>
+                    <div class="card__body">
+                        <button class="btn btn--primary btn--full-width" onclick="selectPlan('pro')">Start Pro Trial</button>
+                    </div>
+                </div>
+
+                <div class="card pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Enterprise</h3>
+                        <div class="pricing-price">Custom</div>
+                        <p>For organizations</p>
+                    </div>
+                    <div class="pricing-features">
+                        <ul style="list-style: none; padding: 0; margin: 0;">
+                            <li>✓ Unlimited conversions</li>
+                            <li>✓ Unlimited file size</li>
+                            <li>✓ Custom integration</li>
+                            <li>✓ Dedicated support</li>
+                            <li>✓ SLA guarantee</li>
+                            <li>✓ On-premise deployment</li>
+                        </ul>
+                    </div>
+                    <div class="card__body">
+                        <button class="btn btn--outline btn--full-width" onclick="showContactForm()">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Section -->
+    <section id="help" class="help-section">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: var(--space-24);">Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(0)">What file formats are supported?</div>
+                <div class="faq-answer">We support PDF files as input and can convert to Excel (.xlsx), CSV (.csv), and Excel 97-2003 (.xls) formats. Our OCR technology also works with scanned PDF documents.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(1)">How accurate is the table extraction?</div>
+                <div class="faq-answer">Our advanced algorithms achieve over 95% accuracy for most PDF documents. The accuracy depends on the quality of the original PDF and table structure. You can preview results before downloading.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(2)">Is my data secure?</div>
+                <div class="faq-answer">Yes, we take security seriously. All files are processed on secure servers and automatically deleted after conversion. We don't store your documents or share them with third parties.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(3)">Can I convert multiple files at once?</div>
+                <div class="faq-answer">Yes! Our batch processing feature allows you to upload and convert multiple PDF files simultaneously. This feature is available in our Pro and Enterprise plans.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(4)">What's the maximum file size?</div>
+                <div class="faq-answer">Free plan supports files up to 10MB, Pro plan up to 50MB, and Enterprise has no file size limits. For very large files, processing may take longer.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 PDF to Excel Pro. All rights reserved. | <a href="#privacy">Privacy Policy</a> | <a href="#terms">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <!-- Authentication Modals -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="loginPassword" required>
+                </div>
+                <div class="form-group">
+                    <label class="flex items-center gap-8">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+            </form>
+            <div style="text-align: center; margin-top: var(--space-16);">
+                <p>Don't have an account? <a href="#" onclick="switchToSignup()">Sign up</a></p>
+                <p><a href="#" onclick="showForgotPassword()">Forgot password?</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('signupModal')">&times;</button>
+            <h2>Create Your Account</h2>
+            <form id="signupForm" onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" id="signupPassword" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" id="confirmPassword" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select Plan</label>
+                    <div class="plan-selection">
+                        <div class="plan-option selected" onclick="selectSignupPlan('free')" id="signupPlanFree">
+                            <h4>Free Plan - $0</h4>
+                            <p>3 conversions per day, 10MB file limit</p>
+                        </div>
+                        <div class="plan-option" onclick="selectSignupPlan('pro')" id="signupPlanPro">
+                            <h4>Pro Plan - $9.99/month</h4>
+                            <p>100 conversions per day, 50MB file limit</p>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedPlan" value="free">
+                </div>
+                <div class="form-group">
+                    <label class="flex items-center gap-8">
+                        <input type="checkbox" id="agreeTerms" required>
+                        I agree to the <a href="#">Terms &amp; Conditions</a>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Create Account</button>
+            </form>
+            <div style="text-align: center; margin-top: var(--space-16);">
+                <p>Already have an account? <a href="#" onclick="switchToLogin()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('contactModal')">&times;</button>
+            <h2>Contact Sales</h2>
+            <form id="contactForm" onsubmit="handleContactForm(event)">
+                <div class="form-group">
+                    <label class="form-label">Company Name</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Contact Person</label>
+                    <input type="text" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message</label>
+                    <textarea class="form-control" rows="4" placeholder="Tell us about your requirements..."></textarea>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        // Sample data and configuration from JSON
+        const pricingPlans = {
+            free: {
+                name: "Free",
+                price: "$0",
+                billing: "",
+                subtitle: "Perfect for trying out",
+                conversions_per_day: 3,
+                max_file_size_mb: 10,
+                features: [
+                    "3 conversions per day",
+                    "Max 10MB file size",
+                    "Basic conversion",
+                    "Standard support"
+                ]
+            },
+            pro: {
+                name: "Pro",
+                price: "$9.99",
+                billing: "/month",
+                subtitle: "For professionals",
+                conversions_per_day: 100,
+                max_file_size_mb: 50,
+                features: [
+                    "100 conversions per day",
+                    "Max 50MB file size",
+                    "Batch processing",
+                    "OCR support",
+                    "Priority support",
+                    "API access"
+                ]
+            },
+            enterprise: {
+                name: "Enterprise",
+                price: "Custom",
+                billing: "",
+                subtitle: "For organizations",
+                conversions_per_day: -1,
+                max_file_size_mb: -1,
+                features: [
+                    "Unlimited conversions",
+                    "Unlimited file size",
+                    "Custom integration",
+                    "Dedicated support",
+                    "SLA guarantee",
+                    "On premise deployment"
+                ]
+            }
+        };
+
+        // Admin credentials
+        const adminCredentials = {
+            email: "admin@pdfexcel.com",
+            password: "admin123"
+        };
+
+        // Sample users with comprehensive data
+        const sampleUsers = [
+            { id: 1, name: "Demo User", email: "demo@example.com", password: "demo123", plan: "free", join_date: "2024-10-01", last_login: "2024-10-24", total_conversions: 45, conversions_today: 2, status: "active", files_converted: 45 },
+            { id: 2, name: "Pro User", email: "pro@example.com", password: "pro123", plan: "pro", join_date: "2024-09-15", last_login: "2024-10-24", total_conversions: 234, conversions_today: 15, status: "active", files_converted: 234 },
+            { id: 3, name: "John Smith", email: "john.smith@company.com", password: "user123", plan: "free", join_date: "2024-10-20", last_login: "2024-10-23", total_conversions: 8, conversions_today: 0, status: "active", files_converted: 8 },
+            { id: 4, name: "Sarah Johnson", email: "sarah.j@business.com", password: "user123", plan: "pro", join_date: "2024-08-10", last_login: "2024-10-24", total_conversions: 567, conversions_today: 23, status: "active", files_converted: 567 },
+            { id: 5, name: "Michael Chen", email: "mchen@email.com", password: "user123", plan: "enterprise", join_date: "2024-07-05", last_login: "2024-10-24", total_conversions: 1234, conversions_today: 89, status: "active", files_converted: 1234 },
+            { id: 6, name: "Emily Rodriguez", email: "emily.r@startup.com", password: "user123", plan: "pro", join_date: "2024-08-22", last_login: "2024-10-23", total_conversions: 156, conversions_today: 8, status: "active", files_converted: 156 },
+            { id: 7, name: "David Wilson", email: "dwilson@corp.com", password: "user123", plan: "free", join_date: "2024-10-15", last_login: "2024-10-22", total_conversions: 12, conversions_today: 1, status: "active", files_converted: 12 },
+            { id: 8, name: "Lisa Thompson", email: "lisa.t@agency.com", password: "user123", plan: "pro", join_date: "2024-07-30", last_login: "2024-10-24", total_conversions: 445, conversions_today: 12, status: "active", files_converted: 445 },
+            { id: 9, name: "Robert Kim", email: "rkim@business.net", password: "user123", plan: "enterprise", join_date: "2024-06-18", last_login: "2024-10-24", total_conversions: 2156, conversions_today: 45, status: "active", files_converted: 2156 },
+            { id: 10, name: "Anna Foster", email: "anna.foster@email.com", password: "user123", plan: "free", join_date: "2024-10-18", last_login: "2024-10-21", total_conversions: 6, conversions_today: 0, status: "inactive", files_converted: 6 }
+        ];
+
+        const conversionLimitMessages = {
+            free_limit_reached: "You've reached your daily limit of 3 conversions. Upgrade to Pro for 100 conversions per day!",
+            file_too_large_free: "File size exceeds 10MB limit for Free plan. Upgrade to Pro for 50MB files!",
+            file_too_large_pro: "File size exceeds 50MB limit for Pro plan. Contact us for Enterprise plan with unlimited file size!"
+        };
+
+        const sampleFiles = {
+            "financial_report_2024.pdf": {
+                size: "2.3 MB",
+                pages: 15,
+                tables: 3,
+                data: {
+                    headers: ["Quarter", "Revenue", "Expenses", "Profit", "Growth %"],
+                    rows: [
+                        ["Q1 2024", "$125,000", "$85,000", "$40,000", "12%"],
+                        ["Q2 2024", "$142,000", "$92,000", "$50,000", "18%"],
+                        ["Q3 2024", "$158,000", "$98,000", "$60,000", "15%"],
+                        ["Q4 2024", "$175,000", "$105,000", "$70,000", "22%"]
+                    ]
+                }
+            },
+            "sales_data_q3.pdf": {
+                size: "1.8 MB",
+                pages: 8,
+                tables: 2,
+                data: {
+                    headers: ["Product", "Units Sold", "Price", "Total Revenue", "Region"],
+                    rows: [
+                        ["Widget A", "250", "$45", "$11,250", "North"],
+                        ["Widget B", "180", "$65", "$11,700", "South"],
+                        ["Widget C", "320", "$35", "$11,200", "East"],
+                        ["Widget D", "275", "$55", "$15,125", "West"]
+                    ]
+                }
+            },
+            "inventory_list.pdf": {
+                size: "956 KB",
+                pages: 4,
+                tables: 1,
+                data: {
+                    headers: ["Item Code", "Description", "Quantity", "Unit Price", "Total Value"],
+                    rows: [
+                        ["INV001", "Office Chair", "25", "$199", "$4,975"],
+                        ["INV002", "Desk Lamp", "50", "$89", "$4,450"],
+                        ["INV003", "File Cabinet", "15", "$299", "$4,485"],
+                        ["INV004", "Monitor Stand", "30", "$79", "$2,370"]
+                    ]
+                }
+            }
+        };
+
+        const statusMessages = [
+            "Analyzing PDF structure...",
+            "Detecting tables and data...",
+            "Extracting table content...",
+            "Processing data format...",
+            "Generating Excel file...",
+            "Conversion complete!"
+        ];
+
+        let uploadedFiles = [];
+        let conversionHistory = [];
+        let currentFileIndex = 0;
+        let currentUser = null;
+        let currentAdmin = null;
+        let users = [...sampleUsers]; // Initialize with sample users
+        let currentView = 'home';
+        let adminStats = {
+            total_users: 152,
+            active_users_today: 47,
+            new_signups_today: 3,
+            new_signups_this_week: 18,
+            new_signups_this_month: 67,
+            total_conversions_alltime: 45678,
+            conversions_today: 234,
+            conversions_this_week: 1567,
+            conversions_this_month: 8934,
+            total_revenue: 4567.89,
+            revenue_this_month: 1234.50
+        };
+        let planDistribution = {
+            free: { count: 106, percentage: 70, revenue: 0 },
+            pro: { count: 38, percentage: 25, revenue: 379.62 },
+            enterprise: { count: 8, percentage: 5, revenue: 4188.27 }
+        };
+
+        // DOM elements
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+        const selectFilesBtn = document.getElementById('selectFiles');
+        const fileList = document.getElementById('fileList');
+        const previewSection = document.getElementById('previewSection');
+        const downloadSection = document.getElementById('downloadSection');
+        const notification = document.getElementById('notification');
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadHistory();
+            checkAuthState();
+            updateUI();
+        });
+
+        function setupEventListeners() {
+            // File upload events
+            selectFilesBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleFileSelect);
+
+            // Drag and drop events
+            uploadZone.addEventListener('dragover', handleDragOver);
+            uploadZone.addEventListener('dragleave', handleDragLeave);
+            uploadZone.addEventListener('drop', handleDrop);
+
+            // Prevent default drag behaviors
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                uploadZone.addEventListener(eventName, preventDefaults, false);
+                document.body.addEventListener(eventName, preventDefaults, false);
+            });
+
+            // Close modals when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+        }
+
+        // Authentication Functions
+        function checkAuthState() {
+            const userData = getCurrentUserData();
+            if (userData) {
+                currentUser = userData;
+            }
+        }
+
+        function getCurrentUserData() {
+            const userEmail = getUserSession();
+            if (userEmail) {
+                return users.find(user => user.email === userEmail);
+            }
+            return null;
+        }
+
+        function getUserSession() {
+            // Simulate session storage
+            return window.userSession || null;
+        }
+
+        function setUserSession(email) {
+            window.userSession = email;
+        }
+
+        function clearUserSession() {
+            window.userSession = null;
+        }
+
+        function updateUserInStorage() {
+            if (currentUser) {
+                const userIndex = users.findIndex(u => u.email === currentUser.email);
+                if (userIndex !== -1) {
+                    users[userIndex] = currentUser;
+                }
+            }
+        }
+
+        function showLogin() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+
+        function showSignup() {
+            document.getElementById('signupModal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function switchToSignup() {
+            closeModal('loginModal');
+            showSignup();
+        }
+
+        function switchToLogin() {
+            closeModal('signupModal');
+            showLogin();
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            // Check if admin credentials
+            if (email === adminCredentials.email && password === adminCredentials.password) {
+                currentUser = {
+                    email: email,
+                    name: 'Admin User',
+                    plan: 'admin',
+                    role: 'admin',
+                    conversions_today: 0,
+                    files_converted: 0
+                };
+                currentAdmin = currentUser;
+                setUserSession(email);
+                closeModal('loginModal');
+                updateUI();
+                showNotification(`Welcome back, Administrator!`, 'success');
+                showDashboard();
+                return;
+            }
+
+            // Check regular users
+            const user = users.find(u => u.email === email && u.password === password);
+            if (user) {
+                user.role = 'user';
+                currentUser = user;
+                setUserSession(email);
+                closeModal('loginModal');
+                updateUI();
+                showNotification(`Welcome back, ${user.name}!`, 'success');
+                showDashboard();
+            } else {
+                showNotification('Invalid email or password', 'error');
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const plan = document.getElementById('selectedPlan').value;
+
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match', 'error');
+                return;
+            }
+
+            if (users.find(u => u.email === email)) {
+                showNotification('Email already exists', 'error');
+                return;
+            }
+
+            const newUser = {
+                email,
+                password,
+                name,
+                plan,
+                conversions_today: 0,
+                files_converted: 0,
+                created_at: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            currentUser = newUser;
+            setUserSession(email);
+            closeModal('signupModal');
+            updateUI();
+            showNotification(`Account created successfully! Welcome, ${name}!`, 'success');
+            showDashboard();
+        }
+
+        function logout() {
+            currentUser = null;
+            currentAdmin = null;
+            clearUserSession();
+            updateUI();
+            showHome();
+            // Hide admin panel if open
+            document.getElementById('adminPanel').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            showNotification('Logged out successfully', 'success');
+        }
+
+        function selectSignupPlan(plan) {
+            document.querySelectorAll('.plan-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            document.getElementById(`signupPlan${plan.charAt(0).toUpperCase() + plan.slice(1)}`).classList.add('selected');
+            document.getElementById('selectedPlan').value = plan;
+        }
+
+        // UI Management Functions
+        function updateUI() {
+            const authButtons = document.getElementById('authButtons');
+            const userMenu = document.getElementById('userMenu');
+            const heroActions = document.getElementById('heroActions');
+            const loggedInActions = document.getElementById('loggedInActions');
+            const adminPanelLink = document.getElementById('adminPanelLink');
+
+            if (currentUser) {
+                authButtons.style.display = 'none';
+                userMenu.style.display = 'block';
+                heroActions.style.display = 'none';
+                loggedInActions.style.display = 'block';
+                document.getElementById('userName').textContent = currentUser.name;
+                
+                // Show Admin Panel link ONLY for admin users
+                if (currentUser.role === 'admin' || currentUser.plan === 'admin') {
+                    adminPanelLink.style.display = 'block';
+                } else {
+                    adminPanelLink.style.display = 'none';
+                }
+                
+                updateUsageDisplay();
+            } else {
+                authButtons.style.display = 'flex';
+                userMenu.style.display = 'none';
+                heroActions.style.display = 'block';
+                loggedInActions.style.display = 'none';
+                if (adminPanelLink) adminPanelLink.style.display = 'none';
+            }
+        }
+
+        function updateUsageDisplay() {
+            if (!currentUser) return;
+
+            const plan = pricingPlans[currentUser.plan];
+            const conversionsUsed = currentUser.conversions_today;
+            const conversionsLimit = plan.conversions_per_day;
+            const conversionsRemaining = conversionsLimit === -1 ? '∞' : (conversionsLimit - conversionsUsed);
+            const usagePercentage = conversionsLimit === -1 ? 0 : (conversionsUsed / conversionsLimit) * 100;
+
+            // Dashboard updates
+            const dashboardUserName = document.getElementById('dashboardUserName');
+            const planBadge = document.getElementById('planBadge');
+            const conversionsUsedEl = document.getElementById('conversionsUsed');
+            const conversionsRemainingEl = document.getElementById('conversionsRemaining');
+            const conversionUsageBar = document.getElementById('conversionUsageBar');
+            const filesConverted = document.getElementById('filesConverted');
+            const currentPlanEl = document.getElementById('currentPlan');
+
+            if (dashboardUserName) {
+                dashboardUserName.textContent = currentUser.name;
+                planBadge.textContent = `${plan.name} Plan`;
+                planBadge.className = `plan-badge ${currentUser.plan}`;
+                conversionsUsedEl.textContent = conversionsUsed;
+                conversionsRemainingEl.textContent = conversionsRemaining;
+                conversionUsageBar.style.width = `${Math.min(usagePercentage, 100)}%`;
+                filesConverted.textContent = currentUser.files_converted || 0;
+                currentPlanEl.textContent = plan.name;
+            }
+
+            // Converter updates
+            const converterUsageText = document.getElementById('converterUsageText');
+            const converterUsageBar = document.getElementById('converterUsageBar');
+            const converterPlanBadge = document.getElementById('converterPlanBadge');
+
+            if (converterUsageText) {
+                const usageText = conversionsLimit === -1 ? 
+                    `${conversionsUsed} used today` :
+                    `${conversionsUsed}/${conversionsLimit} used`;
+                converterUsageText.textContent = usageText;
+                converterUsageBar.style.width = `${Math.min(usagePercentage, 100)}%`;
+                converterPlanBadge.textContent = `${plan.name} Plan`;
+                converterPlanBadge.className = `plan-badge ${currentUser.plan}`;
+            }
+        }
+
+        function showView(viewName) {
+            // Hide all sections
+            document.getElementById('dashboard').classList.remove('active');
+            document.getElementById('converter').classList.remove('active');
+
+            // Show requested view
+            if (viewName === 'dashboard') {
+                document.getElementById('dashboard').classList.add('active');
+                updateDashboardHistory();
+            } else if (viewName === 'converter') {
+                document.getElementById('converter').classList.add('active');
+            }
+
+            currentView = viewName;
+        }
+
+        function showHome() {
+            showView('home');
+            document.querySelector('#home').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showDashboard() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            showView('dashboard');
+            document.querySelector('#dashboard').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showConverter() {
+            if (!currentUser) {
+                showLogin();
+                return;
+            }
+            showView('converter');
+            document.querySelector('#converter').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function getStarted() {
+            if (currentUser) {
+                showDashboard();
+            } else {
+                showSignup();
+            }
+        }
+
+        function selectPlan(plan) {
+            if (currentUser) {
+                // Handle plan upgrade
+                if (plan === 'pro' && currentUser.plan === 'free') {
+                    showUpgradeToPro();
+                } else if (plan === 'enterprise') {
+                    showContactForm();
+                } else {
+                    showNotification('You are already on this plan or a higher plan', 'info');
+                }
+            } else {
+                // Show signup with selected plan
+                showSignup();
+                selectSignupPlan(plan);
+            }
+        }
+
+        function showUpgradeToPro() {
+            if (confirm('Upgrade to Pro plan for $9.99/month?')) {
+                currentUser.plan = 'pro';
+                updateUserInStorage();
+                updateUI();
+                showNotification('Successfully upgraded to Pro plan!', 'success');
+            }
+        }
+
+        function showContactForm() {
+            document.getElementById('contactModal').style.display = 'flex';
+        }
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            closeModal('contactModal');
+            showNotification('Thank you! Our sales team will contact you soon.', 'success');
+        }
+
+        function showPricingModal() {
+            document.querySelector('#pricing').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showAccountSettings() {
+            showNotification('Account settings coming soon!', 'info');
+        }
+
+        function toggleUserDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function updateDashboardHistory() {
+            const container = document.getElementById('dashboardHistory');
+            if (conversionHistory.length === 0) {
+                container.innerHTML = '<p class="color-text-secondary">No recent conversions</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            conversionHistory.slice(0, 5).forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong>
+                        <p style="margin: 0; font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                            Converted on ${item.convertedAt} • ${item.size}
+                        </p>
+                    </div>
+                    <span class="status status--success">${item.format}</span>
+                `;
+                container.appendChild(historyItem);
+            });
+        }
+
+        // Plan Enforcement Functions
+        function canConvert() {
+            if (!currentUser) return false;
+
+            const plan = pricingPlans[currentUser.plan];
+            const conversionsUsed = currentUser.conversions_today;
+            const conversionsLimit = plan.conversions_per_day;
+
+            if (conversionsLimit === -1) return true; // Unlimited
+
+            if (conversionsUsed >= conversionsLimit) {
+                const limitWarning = document.getElementById('limitWarning');
+                limitWarning.textContent = conversionLimitMessages.free_limit_reached;
+                limitWarning.style.display = 'block';
+                showNotification(conversionLimitMessages.free_limit_reached, 'error');
+                return false;
+            }
+
+            return true;
+        }
+
+        function getMaxFileSize() {
+            if (!currentUser) return 10;
+            return pricingPlans[currentUser.plan].max_file_size_mb;
+        }
+
+        function checkConversionLimits() {
+            if (!currentUser) return;
+
+            const plan = pricingPlans[currentUser.plan];
+            const conversionsUsed = currentUser.conversions_today;
+            const conversionsLimit = plan.conversions_per_day;
+
+            if (conversionsLimit === -1) return; // Unlimited
+
+            const remaining = conversionsLimit - conversionsUsed;
+            if (remaining <= 1 && currentUser.plan === 'free') {
+                showNotification('You have 1 conversion remaining today. Consider upgrading to Pro!', 'warning');
+            } else if (remaining === 0) {
+                const limitWarning = document.getElementById('limitWarning');
+                limitWarning.textContent = conversionLimitMessages.free_limit_reached;
+                limitWarning.style.display = 'block';
+            }
+        }
+
+        function showForgotPassword() {
+            showNotification('Password reset functionality coming soon!', 'info');
+        }
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function handleDragOver(e) {
+            uploadZone.classList.add('drag-over');
+        }
+
+        function handleDragLeave(e) {
+            uploadZone.classList.remove('drag-over');
+        }
+
+        function handleDrop(e) {
+            uploadZone.classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            processFiles(files);
+        }
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            processFiles(files);
+        }
+
+        function processFiles(files) {
+            if (!currentUser) {
+                showNotification('Please login to convert files', 'error');
+                return;
+            }
+
+            // Check daily conversion limit
+            if (!canConvert()) {
+                return;
+            }
+
+            const validFiles = Array.from(files).filter(file => {
+                if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                    showNotification('Only PDF files are supported', 'error');
+                    return false;
+                }
+
+                // Check file size based on user plan
+                const maxSize = getMaxFileSize();
+                if (file.size > maxSize * 1024 * 1024) {
+                    const message = currentUser.plan === 'free' ? 
+                        conversionLimitMessages.file_too_large_free :
+                        conversionLimitMessages.file_too_large_pro;
+                    showNotification(message, 'error');
+                    return false;
+                }
+                return true;
+            });
+
+            validFiles.forEach(file => {
+                const fileData = createFileData(file);
+                uploadedFiles.push(fileData);
+                addFileToList(fileData);
+                startConversion(fileData);
+            });
+        }
+
+        function createFileData(file) {
+            return {
+                id: Date.now() + Math.random(),
+                name: file.name,
+                size: formatFileSize(file.size),
+                file: file, // Store actual file for API upload
+                pages: 0,
+                tables: 0,
+                data: null,
+                status: 'uploading',
+                progress: 0
+            };
+        }
+
+        async function processPDFWithOCR(file) {
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('apikey', 'ff956680-b189-11f0-b5e0-a62e6d220688');
+            formData.append('language', 'eng');
+            formData.append('isTable', 'true');
+            formData.append('OCREngine', '2'); // Use OCR Engine 2 for better table detection
+            formData.append('scale', 'true');
+            formData.append('detectOrientation', 'true');
+            
+            try {
+                const response = await fetch('https://api.ocr.space/parse/image', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`API request failed: ${response.status}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.IsErroredOnProcessing) {
+                    throw new Error(result.ErrorMessage?.[0] || 'OCR processing error');
+                }
+                
+                if (!result.ParsedResults || result.ParsedResults.length === 0) {
+                    throw new Error('No text found in PDF');
+                }
+                
+                return {
+                    text: result.ParsedResults[0].ParsedText,
+                    exitCode: result.ParsedResults[0].FileParseExitCode,
+                    pages: result.ParsedResults.length,
+                    tables: 1,
+                    error: null
+                };
+                
+            } catch (error) {
+                console.error('OCR API Error:', error);
+                return {
+                    error: error.message || 'Failed to process PDF',
+                    text: null
+                };
+            }
+        }
+        
+        function parseOCRResults(ocrResult) {
+            if (!ocrResult || !ocrResult.text) {
+                return { headers: [], rows: [] };
+            }
+            
+            const text = ocrResult.text;
+            const lines = text.split('\n').filter(line => line.trim().length > 0);
+            
+            if (lines.length === 0) {
+                return { headers: [], rows: [] };
+            }
+            
+            // Try to detect table structure
+            const rows = [];
+            
+            for (const line of lines) {
+                // Split by tabs, multiple spaces, or common delimiters
+                let cells = line.split(/\t+|\s{2,}|\|/).filter(cell => cell.trim().length > 0);
+                
+                // If no cells found, try splitting by single space (but only if there are multiple words)
+                if (cells.length <= 1 && line.includes(' ')) {
+                    cells = line.split(/\s+/).filter(cell => cell.trim().length > 0);
+                }
+                
+                if (cells.length > 0) {
+                    rows.push(cells.map(cell => cell.trim()));
+                }
+            }
+            
+            // If we have rows, assume first row is headers
+            if (rows.length > 0) {
+                const headers = rows[0];
+                const dataRows = rows.slice(1);
+                
+                // Normalize row lengths to match header count
+                const normalizedRows = dataRows.map(row => {
+                    const normalized = [...row];
+                    while (normalized.length < headers.length) {
+                        normalized.push('');
+                    }
+                    return normalized.slice(0, headers.length);
+                });
+                
+                return {
+                    headers: headers,
+                    rows: normalizedRows.length > 0 ? normalizedRows : [[...headers.map(() => 'No data')]]
+                };
+            }
+            
+            // Fallback: create single column table with all text
+            return {
+                headers: ['Extracted Text'],
+                rows: lines.map(line => [line])
+            };
+        }
+
+        function addFileToList(fileData) {
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+            fileItem.id = `file-${fileData.id}`;
+
+            fileItem.innerHTML = `
+                <div class="file-info">
+                    <div class="file-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                        </svg>
+                    </div>
+                    <div class="file-details">
+                        <h4>${fileData.name}</h4>
+                        <p>${fileData.size} • ${fileData.pages} pages • ${fileData.tables} tables</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-${fileData.id}"></div>
+                        </div>
+                        <div class="processing-status" id="status-${fileData.id}">Preparing...</div>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button class="btn btn--sm btn--secondary" onclick="cancelConversion('${fileData.id}')" id="cancel-${fileData.id}">
+                        Cancel
+                    </button>
+                    <button class="btn btn--sm btn--outline" onclick="removeFile('${fileData.id}')" style="display: none;" id="remove-${fileData.id}">
+                        Remove
+                    </button>
+                </div>
+            `;
+
+            fileList.appendChild(fileItem);
+        }
+
+        async function startConversion(fileData) {
+            try {
+                // Update status: Analyzing PDF
+                updateFileProgress(fileData.id, 10, 'Analyzing PDF structure...');
+                
+                // Update status: Uploading to OCR service
+                updateFileProgress(fileData.id, 20, 'Uploading to OCR service...');
+                
+                // Call OCR.space API
+                const ocrResult = await processPDFWithOCR(fileData.file);
+                
+                if (!ocrResult || ocrResult.error) {
+                    throw new Error(ocrResult?.error || 'OCR processing failed');
+                }
+                
+                // Update status: Extracting tables
+                updateFileProgress(fileData.id, 60, 'Extracting tables and data...');
+                
+                // Parse OCR results
+                const tableData = parseOCRResults(ocrResult);
+                
+                if (!tableData || tableData.rows.length === 0) {
+                    throw new Error('No tables found in this PDF');
+                }
+                
+                // Update file data with real extracted data
+                fileData.data = tableData;
+                fileData.pages = ocrResult.pages || 1;
+                fileData.tables = ocrResult.tables || 1;
+                
+                // Update status: Processing complete
+                updateFileProgress(fileData.id, 90, 'Generating Excel file...');
+                
+                // Small delay for final step
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                updateFileProgress(fileData.id, 100, 'Conversion complete!');
+                completeConversion(fileData);
+                
+            } catch (error) {
+                console.error('Conversion error:', error);
+                fileData.status = 'error';
+                updateFileProgress(fileData.id, 0, `Error: ${error.message}`);
+                
+                // Show user-friendly error message
+                let errorMessage = 'Unable to extract tables from this PDF. Please try a different file.';
+                
+                if (error.message.includes('rate limit') || error.message.includes('API limit')) {
+                    errorMessage = 'API limit reached. Please try again tomorrow or upgrade to Pro plan.';
+                } else if (error.message.includes('too large')) {
+                    errorMessage = `File too large. Maximum ${getMaxFileSize()}MB for ${currentUser.plan} plan.`;
+                } else if (error.message.includes('network') || error.message.includes('fetch')) {
+                    errorMessage = 'Network error. Please check your connection and try again.';
+                }
+                
+                showNotification(errorMessage, 'error');
+                
+                // Show remove button for failed conversions
+                document.getElementById(`cancel-${fileData.id}`).style.display = 'none';
+                document.getElementById(`remove-${fileData.id}`).style.display = 'block';
+            }
+        }
+
+        function updateFileProgress(fileId, progress, status) {
+            const progressFill = document.getElementById(`progress-${fileId}`);
+            const statusElement = document.getElementById(`status-${fileId}`);
+
+            if (progressFill && statusElement) {
+                progressFill.style.width = `${progress}%`;
+                statusElement.textContent = status;
+            }
+        }
+
+        function completeConversion(fileData) {
+            fileData.status = 'completed';
+            fileData.progress = 100;
+
+            // Update user's conversion count
+            currentUser.conversions_today += 1;
+            updateUserInStorage();
+            updateUsageDisplay();
+
+            // Update UI
+            updateFileProgress(fileData.id, 100, 'Conversion complete!');
+            document.getElementById(`cancel-${fileData.id}`).style.display = 'none';
+            document.getElementById(`remove-${fileData.id}`).style.display = 'block';
+
+            // Add to history
+            addToHistory(fileData);
+
+            // Show preview if first completed file
+            if (uploadedFiles.filter(f => f.status === 'completed').length === 1) {
+                showPreview();
+            }
+
+            // Show download section
+            showDownloadSection();
+
+            showNotification(`${fileData.name} converted successfully!`, 'success');
+
+            // Check if approaching limit
+            checkConversionLimits();
+        }
+
+        function cancelConversion(fileId) {
+            const fileData = uploadedFiles.find(f => f.id.toString() === fileId);
+            if (fileData) {
+                fileData.status = 'cancelled';
+                updateFileProgress(fileId, 0, 'Conversion cancelled');
+                document.getElementById(`cancel-${fileId}`).style.display = 'none';
+                document.getElementById(`remove-${fileId}`).style.display = 'block';
+            }
+        }
+
+        function removeFile(fileId) {
+            uploadedFiles = uploadedFiles.filter(f => f.id.toString() !== fileId);
+            const fileElement = document.getElementById(`file-${fileId}`);
+            if (fileElement) {
+                fileElement.remove();
+            }
+
+            // Hide sections if no completed files
+            const completedFiles = uploadedFiles.filter(f => f.status === 'completed');
+            if (completedFiles.length === 0) {
+                previewSection.style.display = 'none';
+                downloadSection.style.display = 'none';
+            }
+        }
+
+        function showPreview() {
+            const completedFiles = uploadedFiles.filter(f => f.status === 'completed');
+            if (completedFiles.length === 0) return;
+
+            previewSection.style.display = 'block';
+
+            // Create tabs
+            const tabsContainer = document.getElementById('previewTabs');
+            tabsContainer.innerHTML = '';
+
+            completedFiles.forEach((file, index) => {
+                const tab = document.createElement('div');
+                tab.className = `preview-tab ${index === 0 ? 'active' : ''}`;
+                tab.textContent = file.name;
+                tab.onclick = () => showTable(file, tab);
+                tabsContainer.appendChild(tab);
+            });
+
+            // Show first table
+            showTable(completedFiles[0]);
+        }
+
+        function showTable(fileData, activeTab) {
+            // Update active tab
+            document.querySelectorAll('.preview-tab').forEach(tab => tab.classList.remove('active'));
+            if (activeTab) activeTab.classList.add('active');
+
+            // Create table
+            const container = document.getElementById('tableContainer');
+            const table = document.createElement('table');
+            table.className = 'data-table';
+
+            // Create header
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+            fileData.data.headers.forEach(header => {
+                const th = document.createElement('th');
+                th.textContent = header;
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+
+            // Create body
+            const tbody = document.createElement('tbody');
+            fileData.data.rows.forEach(row => {
+                const tr = document.createElement('tr');
+                row.forEach(cell => {
+                    const td = document.createElement('td');
+                    td.textContent = cell;
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+
+            container.innerHTML = '';
+            container.appendChild(table);
+        }
+
+        function showDownloadSection() {
+            const completedFiles = uploadedFiles.filter(f => f.status === 'completed');
+            if (completedFiles.length === 0) return;
+
+            downloadSection.style.display = 'block';
+
+            const container = document.getElementById('downloadOptions');
+            container.innerHTML = '';
+
+            completedFiles.forEach(file => {
+                const card = document.createElement('div');
+                card.className = 'card download-card';
+                card.innerHTML = `
+                    <div class="download-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" />
+                        </svg>
+                    </div>
+                    <h4>${file.name}</h4>
+                    <p>${file.size} • ${file.tables} tables extracted</p>
+                    <div class="format-select">
+                        <select class="form-control" id="format-${file.id}">
+                            <option value="xlsx">Excel (.xlsx)</option>
+                            <option value="csv">CSV (.csv)</option>
+                            <option value="xls">Excel 97-2003 (.xls)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn--primary btn--full-width" onclick="downloadFile('${file.id}')">
+                        Download
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+
+            // Add batch download option if multiple files
+            if (completedFiles.length > 1) {
+                const batchCard = document.createElement('div');
+                batchCard.className = 'card download-card';
+                batchCard.innerHTML = `
+                    <div class="download-icon">
+                        <svg fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M22,16A2,2 0 0,1 20,18H8C6.89,18 6,17.1 6,16V4C6,2.89 6.89,2 8,2H14L20,8V16M16,10V6H8V16H18V10H16Z" />
+                        </svg>
+                    </div>
+                    <h4>Batch Download</h4>
+                    <p>${completedFiles.length} files • ZIP archive</p>
+                    <button class="btn btn--secondary btn--full-width" onclick="downloadBatch()">
+                        Download All
+                    </button>
+                `;
+                container.appendChild(batchCard);
+            }
+        }
+
+        function downloadFile(fileId) {
+            const file = uploadedFiles.find(f => f.id.toString() === fileId);
+            const format = document.getElementById(`format-${fileId}`).value;
+            
+            if (file && typeof XLSX !== 'undefined') {
+                try {
+                    // Create workbook and worksheet
+                    const wb = XLSX.utils.book_new();
+                    
+                    // Convert table data to worksheet
+                    const wsData = [file.data.headers, ...file.data.rows];
+                    const ws = XLSX.utils.aoa_to_sheet(wsData);
+                    
+                    // Add worksheet to workbook
+                    XLSX.utils.book_append_sheet(wb, ws, "Extracted Data");
+                    
+                    // Generate file name
+                    const fileName = file.name.replace('.pdf', `.${format}`);
+                    
+                    // Write and download file
+                    XLSX.writeFile(wb, fileName, {
+                        bookType: format === 'csv' ? 'csv' : (format === 'xls' ? 'xls' : 'xlsx'),
+                        type: 'binary'
+                    });
+                    
+                    showNotification(`${fileName} downloaded successfully!`, 'success');
+                    
+                    // Update user conversion count
+                    if (currentUser && currentUser.files_converted !== undefined) {
+                        currentUser.files_converted += 1;
+                        updateUserInStorage();
+                    }
+                    
+                } catch (error) {
+                    console.error('Download error:', error);
+                    showNotification('Download failed. Please try again.', 'error');
+                }
+            } else {
+                showNotification('Download library not loaded. Please refresh the page.', 'error');
+            }
+        }
+
+        function downloadBatch() {
+            const completedFiles = uploadedFiles.filter(f => f.status === 'completed');
+            
+            if (completedFiles.length === 0) {
+                showNotification('No completed files to download', 'error');
+                return;
+            }
+            
+            if (typeof XLSX !== 'undefined') {
+                try {
+                    completedFiles.forEach((file, index) => {
+                        setTimeout(() => {
+                            const wb = XLSX.utils.book_new();
+                            const wsData = [file.data.headers, ...file.data.rows];
+                            const ws = XLSX.utils.aoa_to_sheet(wsData);
+                            XLSX.utils.book_append_sheet(wb, ws, "Extracted Data");
+                            
+                            const fileName = file.name.replace('.pdf', '.xlsx');
+                            XLSX.writeFile(wb, fileName, { bookType: 'xlsx', type: 'binary' });
+                        }, index * 500); // Delay each download by 500ms
+                    });
+                    
+                    showNotification(`${completedFiles.length} Excel files downloaded successfully!`, 'success');
+                    
+                    // Update user conversion count
+                    if (currentUser && currentUser.files_converted !== undefined) {
+                        currentUser.files_converted += completedFiles.length;
+                        updateUserInStorage();
+                    }
+                    
+                } catch (error) {
+                    console.error('Batch download error:', error);
+                    showNotification('Batch download failed. Please try again.', 'error');
+                }
+            } else {
+                showNotification('Download library not loaded. Please refresh the page.', 'error');
+            }
+        }
+
+
+
+        function addToHistory(fileData) {
+            const historyItem = {
+                name: fileData.name,
+                convertedAt: new Date().toLocaleDateString(),
+                format: 'Excel',
+                size: fileData.size
+            };
+            
+            conversionHistory.unshift(historyItem);
+            if (conversionHistory.length > 10) {
+                conversionHistory = conversionHistory.slice(0, 10);
+            }
+            
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const historyContainer = document.getElementById('historyList');
+            
+            if (conversionHistory.length === 0) {
+                historyContainer.innerHTML = '<p class="color-text-secondary">No recent conversions</p>';
+                return;
+            }
+            
+            historyContainer.innerHTML = '';
+            conversionHistory.forEach(item => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                historyItem.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong>
+                        <p style="margin: 0; font-size: var(--font-size-sm); color: var(--color-text-secondary);">
+                            Converted on ${item.convertedAt} • ${item.size}
+                        </p>
+                    </div>
+                    <span class="status status--success">${item.format}</span>
+                `;
+                historyContainer.appendChild(historyItem);
+            });
+        }
+
+        function loadHistory() {
+            // Simulate some existing history
+            conversionHistory = [];
+            updateHistoryDisplay();
+        }
+
+        function showNotification(message, type = 'success') {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+
+            // Auto-dismiss after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        function toggleFAQ(index) {
+            const answers = document.querySelectorAll('.faq-answer');
+            const answer = answers[index];
+            
+            if (answer.classList.contains('open')) {
+                answer.classList.remove('open');
+            } else {
+                // Close all other answers
+                answers.forEach(a => a.classList.remove('open'));
+                answer.classList.add('open');
+            }
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Reset daily conversions at midnight (simulation)
+        function resetDailyConversions() {
+            const now = new Date();
+            const lastReset = window.lastConversionReset ? new Date(window.lastConversionReset) : new Date(0);
+            
+            if (now.getDate() !== lastReset.getDate()) {
+                users.forEach(user => {
+                    user.conversions_today = 0;
+                });
+                if (currentUser) {
+                    currentUser.conversions_today = 0;
+                    updateUsageDisplay();
+                }
+                window.lastConversionReset = now.toISOString();
+            }
+        }
+
+        // Check for daily reset every minute
+        setInterval(resetDailyConversions, 60000);
+
+        // Admin Panel Functions
+        let currentAdminView = 'overview';
+        let currentPage = 1;
+        let usersPerPage = 20;
+        let filteredUsers = [];
+        let sortField = 'name';
+        let sortDirection = 'asc';
+
+        function showAdminLogin() {
+            // Check if user is already admin
+            if (currentUser && (currentUser.role === 'admin' || currentUser.plan === 'admin')) {
+                showAdminPanel();
+            } else {
+                document.getElementById('adminLoginModal').style.display = 'flex';
+            }
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('adminLoginEmail').value;
+            const password = document.getElementById('adminLoginPassword').value;
+
+            if (email === adminCredentials.email && password === adminCredentials.password) {
+                // Set admin user and login
+                currentUser = {
+                    email: email,
+                    name: 'Administrator',
+                    plan: 'admin',
+                    role: 'admin',
+                    conversions_today: 0,
+                    files_converted: 0
+                };
+                currentAdmin = currentUser;
+                setUserSession(email);
+                closeModal('adminLoginModal');
+                updateUI();
+                showAdminPanel();
+                showNotification('Welcome to Admin Panel!', 'success');
+            } else {
+                showNotification('Invalid admin credentials', 'error');
+            }
+        }
+
+        function showAdminPanel() {
+            // Double check admin access
+            if (!currentUser || (currentUser.role !== 'admin' && currentUser.plan !== 'admin')) {
+                showNotification('Access denied. Admin privileges required.', 'error');
+                return;
+            }
+            
+            document.getElementById('adminPanel').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            document.getElementById('adminUserName').textContent = currentUser.name || 'Administrator';
+            loadAdminData();
+            showAdminSection('overview');
+        }
+
+        function adminLogout() {
+            currentAdmin = null;
+            document.getElementById('adminPanel').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            showNotification('Logged out from admin panel', 'success');
+        }
+
+        function showAdminSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from menu items
+            document.querySelectorAll('.admin-menu-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(`admin${sectionName.charAt(0).toUpperCase() + sectionName.slice(1)}`).classList.add('active');
+            
+            // Add active class to menu item
+            document.querySelector(`[data-section="${sectionName}"]`).classList.add('active');
+            
+            currentAdminView = sectionName;
+            
+            // Load section specific data
+            if (sectionName === 'users') {
+                loadUsersTable();
+            } else if (sectionName === 'overview') {
+                loadCharts();
+            }
+        }
+
+        function loadAdminData() {
+            // Update stats
+            document.getElementById('totalUsers').textContent = adminStats.total_users;
+            document.getElementById('activeToday').textContent = adminStats.active_users_today;
+            document.getElementById('conversionsToday').textContent = adminStats.conversions_today;
+            document.getElementById('totalRevenue').textContent = `$${adminStats.total_revenue.toFixed(2)}`;
+        }
+
+        function loadUsersTable() {
+            filteredUsers = [...users];
+            filterUsers();
+        }
+
+        function filterUsers() {
+            const searchTerm = document.getElementById('userSearch').value.toLowerCase();
+            const planFilter = document.getElementById('planFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            filteredUsers = users.filter(user => {
+                const matchesSearch = user.name.toLowerCase().includes(searchTerm) || 
+                                    user.email.toLowerCase().includes(searchTerm);
+                const matchesPlan = planFilter === 'all' || user.plan === planFilter;
+                const matchesStatus = statusFilter === 'all' || user.status === statusFilter;
+                return matchesSearch && matchesPlan && matchesStatus;
+            });
+
+            sortUsers(sortField, false);
+            renderUsersTable();
+        }
+
+        function sortUsers(field, toggleDirection = true) {
+            if (toggleDirection && field === sortField) {
+                sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                sortField = field;
+                if (toggleDirection) sortDirection = 'asc';
+            }
+
+            filteredUsers.sort((a, b) => {
+                let aVal = a[field];
+                let bVal = b[field];
+
+                if (field === 'join_date' || field === 'last_login') {
+                    aVal = new Date(aVal);
+                    bVal = new Date(bVal);
+                }
+
+                if (typeof aVal === 'string') {
+                    return sortDirection === 'asc' ? 
+                        aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+                } else {
+                    return sortDirection === 'asc' ? aVal - bVal : bVal - aVal;
+                }
+            });
+
+            renderUsersTable();
+        }
+
+        function renderUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            const startIndex = (currentPage - 1) * usersPerPage;
+            const endIndex = startIndex + usersPerPage;
+            const pageUsers = filteredUsers.slice(startIndex, endIndex);
+
+            tbody.innerHTML = '';
+
+            pageUsers.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${user.name}</strong></td>
+                    <td>${user.email}</td>
+                    <td><span class="plan-badge ${user.plan}">${user.plan.charAt(0).toUpperCase() + user.plan.slice(1)}</span></td>
+                    <td>${new Date(user.join_date).toLocaleDateString()}</td>
+                    <td>${new Date(user.last_login).toLocaleDateString()}</td>
+                    <td>${user.total_conversions}</td>
+                    <td>${user.conversions_today}</td>
+                    <td><span class="status status--${user.status === 'active' ? 'success' : 'error'}">${user.status}</span></td>
+                    <td>
+                        <div class="user-actions">
+                            <button class="btn btn--outline btn--sm" onclick="viewUser(${user.id})">View</button>
+                            <button class="btn btn--outline btn--sm" onclick="editUserPlan(${user.id})">Edit</button>
+                            <button class="btn btn--outline btn--sm" onclick="deleteUser(${user.id})">Delete</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            updatePagination();
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
+            document.getElementById('pageInfo').textContent = `Page ${currentPage} of ${totalPages}`;
+        }
+
+        function changePage(direction) {
+            const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
+            const newPage = currentPage + direction;
+            
+            if (newPage >= 1 && newPage <= totalPages) {
+                currentPage = newPage;
+                renderUsersTable();
+            }
+        }
+
+        function viewUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            const content = document.getElementById('userDetailContent');
+            content.innerHTML = `
+                <div class="user-detail-grid">
+                    <div class="user-detail-section">
+                        <h3>Profile Information</h3>
+                        <p><strong>Name:</strong> ${user.name}</p>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>User ID:</strong> ${user.id}</p>
+                        <p><strong>Status:</strong> <span class="status status--${user.status === 'active' ? 'success' : 'error'}">${user.status}</span></p>
+                    </div>
+                    
+                    <div class="user-detail-section">
+                        <h3>Account Details</h3>
+                        <p><strong>Plan:</strong> <span class="plan-badge ${user.plan}">${user.plan.charAt(0).toUpperCase() + user.plan.slice(1)}</span></p>
+                        <p><strong>Join Date:</strong> ${new Date(user.join_date).toLocaleDateString()}</p>
+                        <p><strong>Last Login:</strong> ${new Date(user.last_login).toLocaleDateString()}</p>
+                    </div>
+                    
+                    <div class="user-detail-section">
+                        <h3>Usage Statistics</h3>
+                        <p><strong>Total Conversions:</strong> ${user.total_conversions}</p>
+                        <p><strong>Conversions Today:</strong> ${user.conversions_today}</p>
+                        <p><strong>Files Converted:</strong> ${user.files_converted || 0}</p>
+                    </div>
+                    
+                    <div class="user-detail-section">
+                        <h3>Actions</h3>
+                        <div class="flex gap-8">
+                            <button class="btn btn--outline btn--sm" onclick="resetUserLimits(${user.id})">Reset Daily Limits</button>
+                            <button class="btn btn--primary btn--sm" onclick="upgradeUserPlan(${user.id})">Change Plan</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('userDetailModal').style.display = 'flex';
+        }
+
+        function editUserPlan(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            const newPlan = prompt(`Change plan for ${user.name} (current: ${user.plan})\nEnter: free, pro, or enterprise`, user.plan);
+            if (newPlan && ['free', 'pro', 'enterprise'].includes(newPlan.toLowerCase())) {
+                user.plan = newPlan.toLowerCase();
+                showNotification(`${user.name}'s plan changed to ${newPlan}`, 'success');
+                renderUsersTable();
+            }
+        }
+
+        function deleteUser(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            if (confirm(`Are you sure you want to delete ${user.name}?`)) {
+                const index = users.findIndex(u => u.id === userId);
+                users.splice(index, 1);
+                showNotification(`${user.name} deleted successfully`, 'success');
+                filterUsers();
+            }
+        }
+
+        function resetUserLimits(userId) {
+            const user = users.find(u => u.id === userId);
+            if (!user) return;
+
+            user.conversions_today = 0;
+            showNotification(`Daily limits reset for ${user.name}`, 'success');
+            closeModal('userDetailModal');
+            renderUsersTable();
+        }
+
+        function upgradeUserPlan(userId) {
+            editUserPlan(userId);
+            closeModal('userDetailModal');
+        }
+
+        function refreshUsers() {
+            loadUsersTable();
+            showNotification('Users data refreshed', 'success');
+        }
+
+        function exportUsers() {
+            // Simulate CSV export
+            const csvData = filteredUsers.map(user => 
+                `${user.name},${user.email},${user.plan},${user.join_date},${user.last_login},${user.total_conversions},${user.conversions_today},${user.status}`
+            ).join('\n');
+            
+            showNotification('Users data exported to CSV', 'success');
+        }
+
+        function exportAnalytics() {
+            showNotification('Analytics report exported', 'success');
+        }
+
+        function loadCharts() {
+            // Load Chart.js if not already loaded
+            if (typeof Chart === 'undefined') {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/chart.js';
+                script.onload = () => {
+                    setTimeout(createCharts, 100);
+                };
+                document.head.appendChild(script);
+            } else {
+                createCharts();
+            }
+        }
+
+        function createCharts() {
+            // Plan Distribution Pie Chart
+            const planCtx = document.getElementById('planChart');
+            if (planCtx && planCtx.getContext) {
+                new Chart(planCtx.getContext('2d'), {
+                    type: 'pie',
+                    data: {
+                        labels: ['Free', 'Pro', 'Enterprise'],
+                        datasets: [{
+                            data: [planDistribution.free.count, planDistribution.pro.count, planDistribution.enterprise.count],
+                            backgroundColor: ['#1FB8CD', '#FFC185', '#B4413C']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Daily Conversions Line Chart
+            const conversionCtx = document.getElementById('conversionChart');
+            if (conversionCtx && conversionCtx.getContext) {
+                new Chart(conversionCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                        datasets: [{
+                            label: 'Conversions',
+                            data: [120, 190, 300, 500, 200, 300, 234],
+                            borderColor: '#1FB8CD',
+                            backgroundColor: 'rgba(31, 184, 205, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Conversions by Plan Bar Chart
+            const conversionsByPlanCtx = document.getElementById('conversionsByPlanChart');
+            if (conversionsByPlanCtx && conversionsByPlanCtx.getContext) {
+                new Chart(conversionsByPlanCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Free', 'Pro', 'Enterprise'],
+                        datasets: [{
+                            label: 'Conversions',
+                            data: [12345, 28901, 4432],
+                            backgroundColor: ['#1FB8CD', '#FFC185', '#B4413C']
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Additional admin functions
+        function refreshAdminData() {
+            loadAdminData();
+            if (currentAdminView === 'users') {
+                loadUsersTable();
+            } else if (currentAdminView === 'overview') {
+                loadCharts();
+            }
+            showNotification('Admin data refreshed', 'success');
+        }
+
+        function exportDashboard() {
+            showNotification('Dashboard report exported successfully', 'success');
+        }
+
+        function updateCurrentDateTime() {
+            const now = new Date();
+            const dateTimeStr = now.toLocaleString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            const dateTimeEl = document.getElementById('currentDateTime');
+            if (dateTimeEl) {
+                dateTimeEl.textContent = dateTimeStr;
+            }
+        }
+
+        // Enhanced user stats for admin
+        function generateMoreUsers() {
+            const names = ['Alex Turner', 'Maria Garcia', 'James Wilson', 'Sophie Chen', 'Daniel Brown', 'Isabella Rodriguez', 'Matthew Johnson', 'Emma Thompson', 'Ryan Davis', 'Olivia Martinez'];
+            const domains = ['company.com', 'business.net', 'startup.io', 'corp.org', 'tech.co'];
+            const plans = ['free', 'pro', 'enterprise'];
+            const statuses = ['active', 'inactive'];
+
+            for (let i = 11; i <= 60; i++) {
+                const name = names[Math.floor(Math.random() * names.length)];
+                const domain = domains[Math.floor(Math.random() * domains.length)];
+                const plan = plans[Math.floor(Math.random() * plans.length)];
+                const status = statuses[Math.floor(Math.random() * statuses.length)];
+                
+                const joinDate = new Date();
+                joinDate.setDate(joinDate.getDate() - Math.floor(Math.random() * 180));
+                
+                const lastLogin = new Date();
+                lastLogin.setDate(lastLogin.getDate() - Math.floor(Math.random() * 30));
+                
+                users.push({
+                    id: i,
+                    name: `${name} ${i}`,
+                    email: `${name.toLowerCase().replace(' ', '.')}${i}@${domain}`,
+                    password: 'user123',
+                    plan: plan,
+                    join_date: joinDate.toISOString().split('T')[0],
+                    last_login: lastLogin.toISOString().split('T')[0],
+                    total_conversions: Math.floor(Math.random() * 500),
+                    conversions_today: Math.floor(Math.random() * 20),
+                    status: status,
+                    files_converted: Math.floor(Math.random() * 500)
+                });
+            }
+        }
+
+        // Initialize admin panel on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate additional users for demo
+            generateMoreUsers();
+            
+            // Update date time every minute
+            updateCurrentDateTime();
+            setInterval(updateCurrentDateTime, 60000);
+            
+            // Add admin login link functionality
+            const adminLinks = document.querySelectorAll('a[onclick="showAdminLogin()"]');
+            adminLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showAdminLogin();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
